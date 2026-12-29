@@ -5,9 +5,7 @@ export interface ConsentPreferences {
 }
 
 export interface ConsentUpdateOptions {
-  /** Persist choices in localStorage (default: true). */
   persist?: boolean;
-  /** Persistence TTL in days (default: 180). */
   ttlDays?: number;
 }
 

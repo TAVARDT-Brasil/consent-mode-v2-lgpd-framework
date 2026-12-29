@@ -1,24 +1,24 @@
-name: 'TAVARDT Consent Mode v2 & LGPD Auditor'
-description: 'Audita URLs ou arquivos HTML para Google Consent Mode v2, bloqueio prévio de pixels e conformidade LGPD.'
+name: 'TAVARDT Brasil — Consent Mode v2 & LGPD & ANPD Auditor'
+description: 'Audits URLs or HTML files for Google Consent Mode v2, pre-consent pixel blocking, and LGPD & ANPD compliance.'
 author: 'TAVARDT Brasil'
 branding:
   icon: 'shield'
   color: 'blue'
 inputs:
   target:
-    description: 'URL de produção/staging ou caminho do arquivo HTML local para auditar'
+    description: 'Production/staging URL or local HTML file path to audit'
     required: true
   strict:
-    description: 'Falhar o workflow se o score for menor que 80'
+    description: 'Fail the workflow if score is below 80'
     required: false
     default: 'true'
   format:
-    description: 'Formato de saída: scorecard, markdown ou json'
+    description: 'Output format: scorecard, markdown, or json'
     required: false
     default: 'markdown'
 outputs:
   report:
-    description: 'Relatório gerado pela auditoria'
+    description: 'Generated audit report'
     value: ${{ steps.audit.outputs.report }}
 runs:
   using: 'composite'

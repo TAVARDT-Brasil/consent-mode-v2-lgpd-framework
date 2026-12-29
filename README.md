@@ -4,47 +4,41 @@
   </a>
 </p>
 
-# Framework Consent Mode v2 & Auditor LGPD (`@tavardt-br/consent-mode-v2-framework`)
+# Framework Consent Mode v2 & Auditor LGPD & ANPD (`@tavardt-br/consent-mode-v2-framework`)
 
 [![CI](https://github.com/TAVARDT-Brasil/consent-mode-v2-lgpd-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/TAVARDT-Brasil/consent-mode-v2-lgpd-framework/actions/workflows/ci.yml)
-[![Diagnóstico Web](https://img.shields.io/badge/TAVARDT-Validador%20Web-1e00ff.svg)](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
+[![TAVARDT Web Validator](https://img.shields.io/badge/TAVARDT-Web%20Validator-1e00ff.svg)](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Runtime em JavaScript puro + **Auditor CLI em 1 comando (`npx`)** + **GitHub Action** para implementar e auditar o **Google Consent Mode v2**, bloqueio prévio de pixels e conformidade técnica com a **LGPD (Lei nº 13.709/2018)** e **ANPD** — com zero dependências externas.
+Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD — zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
 
 ***
 
-## 1. Teste seu site agora em 5 segundos (CLI Auditor)
+## 1. Teste seu site agora em 5 segundos (CLI)
 
 Sem clonar repositório nem instalar dependências:
 
 ```bash
-npx @tavardt-br/consent-mode-v2-framework https://seu-site.com.br
+npx @tavardt-br/consent-mode-v2-framework https://ag.tavardt.com/br/
 ```
 
 ### Exemplo real de saída no terminal
 
 ```text
 ==============================================================
-  TAVARDT Brasil — Auditor Consent Mode v2 & LGPD
+  TAVARDT Brasil — Auditor Consent Mode v2 & LGPD & ANPD
 ==============================================================
-  Alvo:   https://ag.tavardt.com/br/
-  Score:  [####################] 100/100 (Nota A+)
-  Status: CONFORME (>= 80)
+  Alvo:  https://ag.tavardt.com/br/
+  Score:   [####################] 100/100 (Nota A+)
+  Status:  CONFORME (>= 80)
 --------------------------------------------------------------
   [OK]    Declaração consent default presente (+25 pts)
-           Bloco inline gtag("consent", "default", ...) detectado.
-  [OK]    Ordem de execução antes do GTM/gtag.js (+20 pts)
-           Consent default declarado antes do carregamento de googletagmanager.com.
+  [OK]    Ordem de execução antes do GTM / gtag.js (+20 pts)
   [OK]    4 sinais obrigatórios v2 em "denied" (+25 pts)
-           ad_storage, ad_user_data, ad_personalization e analytics_storage iniciam bloqueados.
   [OK]    ads_data_redaction & url_passthrough ativos (+10 pts)
-           Proteção de GCLID/DCLID e atribuição cookieless habilitadas.
   [OK]    Sem pixels de terceiros disparando antes do aceite (+15 pts)
-           Nenhum pixel direto (Meta, TikTok, LinkedIn, Hotjar, Clarity) encontrado sem bloqueio no HTML.
-  [OK]    Referência de Privacidade / LGPD detectada (+5 pts)
-           Menção a política de privacidade, cookies ou LGPD presente.
+  [OK]    Referência de Privacidade / LGPD & ANPD detectada (+5 pts)
 --------------------------------------------------------------
   Validador web: https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/
 ==============================================================
@@ -60,20 +54,19 @@ npx @tavardt-br/consent-mode-v2-framework https://seu-site.com.br
 
 ## 2. Automação no GitHub Actions (Bloqueio em PRs)
 
-Adicione ao `.github/workflows/lgpd-audit.yml` do seu projeto:
+Adicione ao `.github/workflows/consent-audit.yml` do seu projeto:
 
 ```yaml
-name: LGPD & Consent Mode v2 Audit
+name: Consent Mode v2 Audit
 on: [push, pull_request]
 
 jobs:
   consent-audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Auditar produção
-        uses: TAVARDT-Brasil/consent-mode-v2-lgpd-framework@v1
+      - uses: TAVARDT-Brasil/consent-mode-v2-lgpd-framework@v1
         with:
-          target: https://seu-site.com.br
+          target: https://ag.tavardt.com/br/
           strict: 'true'
           format: 'markdown'
 ```
@@ -82,7 +75,7 @@ jobs:
 
 ## 3. Implementação do Runtime no `<head>`
 
-Insira `consent-mode-v2.js` **antes** do Google Tag Manager ou `gtag.js`:
+Insira `consent-mode-v2.js` estritamente **antes** do Google Tag Manager ou `gtag.js`:
 
 ```html
 <script src="consent-mode-v2.js"></script>
@@ -90,30 +83,25 @@ Insira `consent-mode-v2.js` **antes** do Google Tag Manager ou `gtag.js`:
 
 ### Bloqueio declarativo de pixels de terceiros (`Meta`, `TikTok`, `Hotjar`, etc.)
 
-Pixels de terceiros que não suportam Consent Mode nativamente devem usar `type="text/plain"` e `data-tavardt-consent`:
+Pixels de terceiros sem suporte nativo ao Consent Mode devem usar `type="text/plain"` e `data-tavardt-consent`:
 
 ```html
 <script type="text/plain" data-tavardt-consent="marketing">
-  // Só executa no instante em que marketing: true for concedido
-  fbq('init', 'SEU_PIXEL_ID');
+  fbq('init', 'YOUR_PIXEL_ID');
   fbq('track', 'PageView');
 </script>
 ```
 
-### API no navegador / npm (com persistência automática e TypeScript)
+### API no navegador / npm (persistência automática e TypeScript)
 
 ```javascript
-// Atualiza o Consent Mode v2, persiste em localStorage (180 dias) e ativa scripts bloqueados
 window.tavardtUpdateConsent({
   marketing: true,
   analytics: true,
   preferences: false
 });
 
-// Lê preferências salvas
 const current = window.tavardtGetConsent();
-
-// Revoga tudo e limpa persistência
 window.tavardtResetConsent();
 ```
 
@@ -152,4 +140,4 @@ npm test
 
 Distribuído sob a Licença MIT. Consulte [LICENSE](LICENSE).
 
-© 2026 TAVARDT. Todos os direitos reservados.
+© 2026 TAVARDT.

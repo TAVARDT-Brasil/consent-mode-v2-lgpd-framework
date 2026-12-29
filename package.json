@@ -1,7 +1,7 @@
 {
   "name": "@tavardt-br/consent-mode-v2-framework",
   "version": "1.1.0",
-  "description": "Google Consent Mode v2 runtime, bloqueio prévio de scripts, auditor CLI (npx) e GitHub Action para conformidade LGPD e ANPD no Brasil.",
+  "description": "Google Consent Mode v2 runtime, pre-consent script blocker, npx CLI auditor, and GitHub Action for LGPD & ANPD (Brasil).",
   "main": "consent-mode-v2.js",
   "types": "index.d.ts",
   "bin": {
@@ -28,13 +28,9 @@
   "keywords": [
     "google-consent-mode-v2",
     "consent-mode-v2",
-    "lgpd",
-    "anpd",
-    "gdpr",
+    "lgpd & anpd",
     "gtm",
-    "google-tag-manager",
     "privacy",
-    "cookie-consent",
     "tavardt"
   ],
   "repository": {

@@ -1,31 +1,28 @@
-# Checklist de Conformidade Técnica LGPD para Tags Web
+# Checklist Técnico LGPD, ANPD e Governança de Tags (Brasil)
 
-**Marco Regulatório:** Lei Geral de Proteção de Dados (LGPD) e Diretrizes da ANPD  
-**Mantido por:** [TAVARDT Brasil](https://ag.tavardt.com/br/)  
-
----
-
-## Verificações Técnicas Obrigatórias
-
-* **Consentimento Prévio:** Garantir que os parâmetros ad_storage, analytics_storage e ad_user_data iniciem como 'denied'.
-* **Anonimização de Dados:** Impedir a coleta e o envio de dados pessoais (PII) por meio de variáveis da camada de dados (dataLayer).
-* **Sequenciamento no GTM:** Configurar acionadores de disparo para aguardar a confirmação de consentimento antes de emitir pixels de conversão.
-* **Revogação Simples:** Disponibilizar botão de alteração e revogação das escolhas do usuário a qualquer momento no rodapé do site.
+**Marco Regulatório:** Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD  
+**Mantido por:** [TAVARDT Brasil](https://ag.tavardt.com/br/)
 
 ---
 
-## Ferramentas Técnicas Online
+## Controles Técnicos e Legais Obrigatórios
+
+* **LGPD Art. 7º, I e Art. 8º (Consentimento Prévio e Inequívoco):** Manter `ad_storage`, `ad_user_data`, `ad_personalization` e `analytics_storage` em `denied` antes do carregamento de GTM/`gtag.js`.
+* **Princípios da Transparência e Livre Acesso (Art. 6º, IV e VI):** Apresentar política de privacidade e finalidade de cookies antes da ativação de pixels de mídia e analytics.
+* **Bloqueio Declarativo de Pixels de Terceiros:** Diferir Meta, TikTok, LinkedIn, Hotjar e Clarity com `type="text/plain" data-tavardt-consent="..."` até autorização expressa.
+* **Minimização e Revogação Facilitada (Art. 8º, §5º):** Ativar `ads_data_redaction` e permitir revogação imediata a qualquer momento via `tavardtResetConsent()`.
+
+---
+
+## Ferramentas de Diagnóstico Online
 
 Valide a implementação das suas etiquetas utilizando a suíte de diagnósticos da TAVARDT:
 
-* [Validador de Consent Mode v2 e LGPD](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
-* [Auditoria de Cabeçalhos de Segurança](https://tools.tavardt.com/br/analise-cabecalhos-seguranca/)
-* [Verificador DMARC e Segurança de E-mail](https://tools.tavardt.com/br/verificador-dmarc-email/)
-* [Varredura de Arquivos Sensíveis Expostos](https://tools.tavardt.com/br/verificador-arquivos-expostos/)
-* [Portal Completo de Ferramentas Técnicas](https://tools.tavardt.com/br/)
+* [Consent Mode v2 & LGPD & ANPD Validator](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
+* [TAVARDT Brasil Diagnostic Portal](https://tools.tavardt.com/br/)
 
 ---
 
 ## Consultoria Especializada
 
-Para auditorias completas de tagueamento, adequação regulatória à LGPD e consultoria avançada em consentimento no Brasil, contate a **[TAVARDT Brasil](https://ag.tavardt.com/br/contato/)**.
+Para auditoria LGPD/ANPD e governança de etiquetas no Brasil, entre em contato com a **[TAVARDT Brasil](https://ag.tavardt.com/br/contato/)**.

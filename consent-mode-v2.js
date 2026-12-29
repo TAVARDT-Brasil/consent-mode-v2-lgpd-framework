@@ -1,6 +1,6 @@
 /**
- * Framework Consent Mode v2 & Conformidade LGPD | TAVARDT Brasil
- * Technical Standard: Lei Geral de Proteção de Dados (LGPD - Lei 13.709/2018) e Diretrizes ANPD
+ * Consent Mode v2 & LGPD & ANPD Framework | TAVARDT Brasil
+ * Technical Standard: Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD
  * Engineered by TAVARDT (https://ag.tavardt.com/br/)
  */
 
@@ -32,7 +32,7 @@
   }
 
   function buildSignals(preferences) {
-    var prefs = preferences || {};
+    var prefs = preferences && typeof preferences === 'object' ? preferences : {};
     return {
       ad_storage: prefs.marketing ? 'granted' : 'denied',
       ad_user_data: prefs.marketing ? 'granted' : 'denied',
@@ -44,22 +44,38 @@
     };
   }
 
+  function isCategoryAuthorized(categoryAttr, prefs) {
+    if (!categoryAttr || !prefs || typeof prefs !== 'object') return false;
+    var parts = String(categoryAttr).split(',');
+    var hasValid = false;
+    for (var i = 0; i < parts.length; i++) {
+      var cat = parts[i].trim();
+      if (!cat) continue;
+      hasValid = true;
+      if (!prefs[cat]) return false;
+    }
+    return hasValid;
+  }
+
   function activateDeferredScripts(preferences) {
     if (!win || !win.document || typeof win.document.querySelectorAll !== 'function') return 0;
-    var prefs = preferences || {};
+    var prefs = preferences && typeof preferences === 'object' ? preferences : {};
     var nodes = win.document.querySelectorAll('script[type="text/plain"][data-tavardt-consent]');
     var activated = 0;
 
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
+      if (!el || !el.parentNode) continue;
       var category = el.getAttribute('data-tavardt-consent');
-      if (!category || !prefs[category]) continue;
+      if (!isCategoryAuthorized(category, prefs)) continue;
 
       var script = win.document.createElement('script');
-      for (var a = 0; a < el.attributes.length; a++) {
-        var attr = el.attributes[a];
-        if (attr.name === 'type' || attr.name === 'data-tavardt-consent') continue;
-        script.setAttribute(attr.name, attr.value);
+      if (el.attributes) {
+        for (var a = 0; a < el.attributes.length; a++) {
+          var attr = el.attributes[a];
+          if (attr.name === 'type' || attr.name === 'data-tavardt-consent') continue;
+          script.setAttribute(attr.name, attr.value);
+        }
       }
       script.type = 'text/javascript';
       if (!el.src && el.textContent) {
@@ -85,9 +101,7 @@
         updatedAt: new Date().toISOString()
       };
       win.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch (_) {
-      // Ignore storage quota or private browsing errors
-    }
+    } catch (_) {}
   }
 
   function getConsent() {
@@ -125,17 +139,19 @@
   }
 
   function updateConsent(preferences, options) {
-    var opts = options || {};
+    var opts = options && typeof options === 'object' ? options : {};
+    var effectivePrefs = preferences && typeof preferences === 'object' ? preferences : {};
+
     var gtag = ensureGtag();
-    var updatedSignals = buildSignals(preferences);
+    var updatedSignals = buildSignals(effectivePrefs);
 
     gtag('consent', 'update', updatedSignals);
 
     if (opts.persist !== false) {
-      savePreferences(preferences, opts.ttlDays);
+      savePreferences(effectivePrefs, opts.ttlDays);
     }
 
-    var activated = activateDeferredScripts(preferences);
+    var activated = activateDeferredScripts(effectivePrefs);
 
     if (win && win.dataLayer) {
       win.dataLayer.push({
@@ -152,7 +168,6 @@
     var gtag = ensureGtag();
     var saved = getConsent();
 
-    // Always enforce default denied state before any marketing scripts execute
     gtag('consent', 'default', {
       ad_storage: 'denied',
       ad_user_data: 'denied',
