@@ -7,11 +7,16 @@
 # Framework Consent Mode v2 & Auditor LGPD & ANPD (`@tavardt-br/consent-mode-v2-framework`)
 
 [![CI](https://github.com/TAVARDT-Brasil/consent-mode-v2-lgpd-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/TAVARDT-Brasil/consent-mode-v2-lgpd-framework/actions/workflows/ci.yml)
-[![TAVARDT Web Validator](https://img.shields.io/badge/TAVARDT-Web%20Validator-1e00ff.svg)](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
+[![TAVARDT Validador Web](https://img.shields.io/badge/TAVARDT-Validador%20Web-1e00ff.svg)](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Lei Geral de Proteção de Dados (LGPD: Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD: zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
+Lei Geral de Proteção de Dados (LGPD: Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD: runtime em JavaScript sem dependências + **Auditor CLI via `npx`** + **GitHub Action**.
+
+## Requisitos Legais Locais
+
+" + "
+".join(f"* {it}" for it in r['checklist_items']) + "
 
 ***
 
@@ -87,7 +92,7 @@ Pixels de terceiros sem suporte nativo ao Consent Mode devem usar `type="text/pl
 
 ```html
 <script type="text/plain" data-tavardt-consent="marketing">
-  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('init', 'SEU_PIXEL_ID');
   fbq('track', 'PageView');
 </script>
 ```

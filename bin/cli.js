@@ -10,7 +10,7 @@ function printHelp() {
 TAVARDT: Auditor Consent Mode v2 & LGPD & ANPD
 
 Uso:
-  npx @tavardt-br/consent-mode-v2-framework <url-or-html-file> [options]
+  npx @tavardt-br/consent-mode-v2-framework <url-ou-arquivo.html> [opções]
 
 Opções:
   --json       Saída estruturada em JSON

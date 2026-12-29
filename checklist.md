@@ -18,8 +18,8 @@
 
 Valide a implementação das suas etiquetas utilizando a suíte de diagnósticos da TAVARDT:
 
-* [Consent Mode v2 & LGPD & ANPD Validator](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
-* [TAVARDT Diagnostic Portal](https://tools.tavardt.com/br/)
+* [Validador Consent Mode v2 & LGPD & ANPD](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
+* [TAVARDT Portal de Diagnósticos](https://tools.tavardt.com/br/)
 
 ---
 
