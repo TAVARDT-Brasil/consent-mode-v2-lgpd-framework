@@ -1,9 +1,3 @@
-/**
- * Consent Mode v2 & LGPD & ANPD Framework | TAVARDT Brasil
- * Technical Standard: Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD
- * Engineered by TAVARDT (https://ag.tavardt.com/br/)
- */
-
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(root);

@@ -1,6 +1,6 @@
-name: 'TAVARDT Brasil — Consent Mode v2 & LGPD & ANPD Auditor'
+name: 'TAVARDT: Consent Mode v2 & LGPD & ANPD Auditor'
 description: 'Audits URLs or HTML files for Google Consent Mode v2, pre-consent pixel blocking, and LGPD & ANPD compliance.'
-author: 'TAVARDT Brasil'
+author: 'TAVARDT'
 branding:
   icon: 'shield'
   color: 'blue'

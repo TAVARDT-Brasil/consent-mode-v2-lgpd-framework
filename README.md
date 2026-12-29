@@ -11,7 +11,7 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD — zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
+Lei Geral de Proteção de Dados (LGPD: Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD: zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
 
 ***
 
@@ -27,7 +27,7 @@ npx @tavardt-br/consent-mode-v2-framework https://ag.tavardt.com/br/
 
 ```text
 ==============================================================
-  TAVARDT Brasil — Auditor Consent Mode v2 & LGPD & ANPD
+  TAVARDT: Auditor Consent Mode v2 & LGPD & ANPD
 ==============================================================
   Alvo:  https://ag.tavardt.com/br/
   Score:   [####################] 100/100 (Nota A+)

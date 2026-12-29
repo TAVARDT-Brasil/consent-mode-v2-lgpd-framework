@@ -1,7 +1,7 @@
 # Checklist Técnico LGPD, ANPD e Governança de Tags (Brasil)
 
-**Marco Regulatório:** Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD  
-**Mantido por:** [TAVARDT Brasil](https://ag.tavardt.com/br/)
+**Marco Regulatório:** Lei Geral de Proteção de Dados (LGPD: Lei nº 13.709/2018, Art. 7º e 8º) e orientações orientativas sobre cookies e dados pessoais da ANPD  
+**Mantido por:** [TAVARDT](https://ag.tavardt.com/br/)
 
 ---
 
@@ -19,10 +19,10 @@
 Valide a implementação das suas etiquetas utilizando a suíte de diagnósticos da TAVARDT:
 
 * [Consent Mode v2 & LGPD & ANPD Validator](https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/)
-* [TAVARDT Brasil Diagnostic Portal](https://tools.tavardt.com/br/)
+* [TAVARDT Diagnostic Portal](https://tools.tavardt.com/br/)
 
 ---
 
 ## Consultoria Especializada
 
-Para auditoria LGPD/ANPD e governança de etiquetas no Brasil, entre em contato com a **[TAVARDT Brasil](https://ag.tavardt.com/br/contato/)**.
+Para auditoria LGPD/ANPD e governança de etiquetas no Brasil, entre em contato com a **[TAVARDT](https://ag.tavardt.com/br/contato/)**.

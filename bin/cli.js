@@ -7,7 +7,7 @@ const { auditHtml, auditUrl, formatMarkdown } = require('../lib/auditor');
 
 function printHelp() {
   console.log(`
-TAVARDT Brasil — Auditor Consent Mode v2 & LGPD & ANPD
+TAVARDT: Auditor Consent Mode v2 & LGPD & ANPD
 
 Uso:
   npx @tavardt-br/consent-mode-v2-framework <url-or-html-file> [options]
@@ -29,11 +29,11 @@ function printScorecard(report) {
   const bar = '#'.repeat(barFilled) + '-'.repeat(20 - barFilled);
   console.log('');
   console.log('==============================================================');
-  console.log('  TAVARDT Brasil — Auditor Consent Mode v2 & LGPD & ANPD');
+  console.log('  TAVARDT: Auditor Consent Mode v2 & LGPD & ANPD');
   console.log('==============================================================');
   console.log(`  Alvo:  ${report.url}`);
   console.log(`  Score:   [${bar}] ${report.score}/100 (Nota ${report.grade})`);
-  console.log(`  Status:  ${report.compliant ? "CONFORME (>= 80)" : "ATENCAO — RISCO LGPD / ADS (< 80)"}`);
+  console.log(`  Status:  ${report.compliant ? "CONFORME (>= 80)" : "ATENCAO: RISCO LGPD / ADS (< 80)"}`);
   console.log('--------------------------------------------------------------');
   for (const c of report.checks) {
     const badge = c.passed ? '[OK]   ' : '[FAIL] ';
