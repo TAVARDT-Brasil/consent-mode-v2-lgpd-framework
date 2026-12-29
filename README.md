@@ -132,6 +132,30 @@ npm test
 
 ***
 
+## 5. Perguntas Frequentes (FAQ Legal & Técnico)
+
+### 1. Por que o `consent default` deve ser declarado antes do GTM pela LGPD?
+
+Pelos Arts. 7º e 8º da LGPD (Lei nº 13.709/2018) e pelas orientações da ANPD sobre cookies, identificadores não essenciais exigem base legal e transparência antes da coleta. Declarar `ad_storage`, `ad_user_data`, `ad_personalization` e `analytics_storage` como `denied` antes do GTM impede gravação de cookies e envio de PII antes da escolha do titular.
+
+### 2. Como o framework atende ao direito de revogação do consentimento (Art. 8º, §5º da LGPD)?
+
+A API expõe `window.tavardtResetConsent()`, que limpa a preferência salva em `localStorage`, envia imediatamente `consent update` com todos os sinais não essenciais em `denied` e publica o evento `tavardt_consent_reset` no `dataLayer`.
+
+### 3. O Google Consent Mode v2 bloqueia sozinho o Meta Pixel ou TikTok Pixel?
+
+Não. O Consent Mode v2 controla nativamente tags Google; pixels de terceiros como Meta, TikTok, LinkedIn, Hotjar e Clarity devem ser declarados com `type="text/plain" data-tavardt-consent="marketing"` para só executarem após `window.tavardtUpdateConsent({ marketing: true })`.
+
+### 4. O que `ads_data_redaction` e `url_passthrough` fazem quando o usuário recusa cookies?
+
+Com `ads_data_redaction: true`, identificadores de clique (como GCLID) são suprimidos das requisições quando `ad_storage` está `denied`. Já `url_passthrough: true` preserva sinais agregados entre páginas sem gravar cookies persistentes no navegador.
+
+### 5. Como auditar um site ou Pull Request antes de publicar em produção no Brasil?
+
+Execute `npx @tavardt-br/consent-mode-v2-framework https://seu-site.com.br --strict` localmente ou use a GitHub Action no pipeline de CI/CD. Qualquer tag Google antes do `consent default` ou pixel sem bloqueio reduz o score abaixo de 80 e falha o deploy.
+
+***
+
 ## Links Úteis
 
 * **Validador Web Gratuito (Browser):** https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/
