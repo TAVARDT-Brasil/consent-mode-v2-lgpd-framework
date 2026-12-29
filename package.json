@@ -1,7 +1,53 @@
 {
   "name": "@tavardt-br/consent-mode-v2-framework",
-  "version": "1.0.0",
-  "description": "Implementação técnica do Google Consent Mode v2, bloqueio prévio de scripts e conformidade com a LGPD e ANPD no Brasil.",
+  "version": "1.1.0",
+  "description": "Google Consent Mode v2 runtime, bloqueio prévio de scripts, auditor CLI (npx) e GitHub Action para conformidade LGPD e ANPD no Brasil.",
+  "main": "consent-mode-v2.js",
+  "types": "index.d.ts",
+  "bin": {
+    "tavardt-consent-audit": "bin/cli.js"
+  },
+  "exports": {
+    ".": "./consent-mode-v2.js",
+    "./auditor": "./lib/auditor.js"
+  },
+  "files": [
+    "consent-mode-v2.js",
+    "index.d.ts",
+    "bin/",
+    "lib/",
+    "action.yml",
+    "checklist.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "audit": "node bin/cli.js"
+  },
+  "keywords": [
+    "google-consent-mode-v2",
+    "consent-mode-v2",
+    "lgpd",
+    "anpd",
+    "gdpr",
+    "gtm",
+    "google-tag-manager",
+    "privacy",
+    "cookie-consent",
+    "tavardt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TAVARDT-Brasil/consent-mode-v2-lgpd-framework.git"
+  },
+  "homepage": "https://tools.tavardt.com/br/validador-consent-mode-v2-lgpd/",
+  "bugs": {
+    "url": "https://github.com/TAVARDT-Brasil/consent-mode-v2-lgpd-framework/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "license": "MIT",
   "author": "TAVARDT Brasil (https://ag.tavardt.com/br/)"
 }

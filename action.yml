@@ -1,0 +1,48 @@
+name: 'TAVARDT Consent Mode v2 & LGPD Auditor'
+description: 'Audita URLs ou arquivos HTML para Google Consent Mode v2, bloqueio prévio de pixels e conformidade LGPD.'
+author: 'TAVARDT Brasil'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  target:
+    description: 'URL de produção/staging ou caminho do arquivo HTML local para auditar'
+    required: true
+  strict:
+    description: 'Falhar o workflow se o score for menor que 80'
+    required: false
+    default: 'true'
+  format:
+    description: 'Formato de saída: scorecard, markdown ou json'
+    required: false
+    default: 'markdown'
+outputs:
+  report:
+    description: 'Relatório gerado pela auditoria'
+    value: ${{ steps.audit.outputs.report }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Run TAVARDT Consent Mode v2 Audit
+      id: audit
+      shell: bash
+      run: |
+        FLAGS=""
+        if [ "${{ inputs.format }}" = "json" ]; then
+          FLAGS="$FLAGS --json"
+        elif [ "${{ inputs.format }}" = "markdown" ]; then
+          FLAGS="$FLAGS --markdown"
+        fi
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          FLAGS="$FLAGS --strict"
+        fi
+        OUTPUT=$(node "${{ github.action_path }}/bin/cli.js" "${{ inputs.target }}" $FLAGS)
+        echo "$OUTPUT"
+        EOF=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
+        echo "report<<$EOF" >> "$GITHUB_OUTPUT"
+        echo "$OUTPUT" >> "$GITHUB_OUTPUT"
+        echo "$EOF" >> "$GITHUB_OUTPUT"
